@@ -1,0 +1,8 @@
+/* interaction states the static board does not show */
+.seg[role=button]{cursor:pointer}
+.seg[role=button]:not(.sel):hover{background:oklch(100% 0 0 / .35);border-radius:var(--r-in)}
+.seg[role=button]:focus-visible{outline:3px solid var(--sea);outline-offset:-3px;border-radius:var(--r-in)}
+.tip{pointer-events:none}
+.btn.pri[role=button]{cursor:pointer}
+.noshow{display:flex;align-items:center;gap:var(--s3);flex:1}
+.tip{top:auto;bottom:calc(100% + 10px)}

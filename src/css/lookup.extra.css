@@ -1,0 +1,14 @@
+.inp input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;color:inherit;padding:0}
+.inp input::placeholder{color:var(--muted)}
+.inp:focus-within{box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .8),0 0 0 3px var(--sea)}
+.inp.err{box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .8),0 0 0 2px var(--bad)}
+.inp.off{opacity:.55}
+button.btn.pri:disabled{opacity:.45;cursor:not-allowed}
+button.lnk{all:unset;cursor:pointer;font-weight:600;color:var(--accent)}
+button.lnk:hover{text-decoration:underline}
+button.lnk:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:15px}
+.chips button{font-family:ui-monospace,Consolas,monospace;font-size:14px;cursor:pointer;border:0;border-radius:999px;padding:3px 12px;background:var(--paper-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px oklch(55% .05 240 / .35)}
+.chips button:hover{background:oklch(100% 0 0 / .75)}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.errmsg{margin-top:var(--s3);font-size:15px;font-weight:600;color:var(--bad)}

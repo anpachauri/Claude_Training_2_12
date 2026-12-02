@@ -1,0 +1,53 @@
+/* App-level overrides. The design boards are fixed 1440px artboards; this makes them a live page.
+   Everything else comes from the per-screen CSS in ./css, copied verbatim from the V3 boards. */
+html{background:var(--bg,oklch(80% .045 228))}
+body{margin:0}
+.app{width:100%!important;max-width:1440px;margin:0 auto;min-height:100vh;height:auto!important;overflow:visible!important;padding-bottom:104px}
+/* photo stays fixed to the viewport so wide screens and tall pages are always covered */
+.scene{position:fixed!important;inset:0;z-index:-1}
+
+/* nav: keep on one row like the board */
+.nav{flex-wrap:nowrap}
+.logo,.user,.tabs a,.skyc{white-space:nowrap}
+.user{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:4px 10px 4px 4px;border-radius:999px}
+.user:hover{background:oklch(100% 0 0 / .4)}
+.user small{display:block}
+.userwrap{position:relative}
+.tabs a{cursor:pointer}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:250px;border-radius:12px;padding:8px;background-color:oklch(99% .008 220 / .92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .6),0 12px 32px -12px oklch(20% .05 245 / .4)}
+.pop h4{margin:8px 12px 4px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pop button{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:16px;text-align:left;color:var(--ink)}
+.pop button:hover{background:oklch(100% 0 0 / .7)}
+.pop button[aria-checked="true"]{font-weight:600;color:var(--sea)}
+
+/* demo dock + toast */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:16px;padding:8px 16px;border-radius:999px;background-color:oklch(99% .008 220 / .7);background-image:var(--grain);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .6),0 8px 24px -12px oklch(20% .05 245 / .4);max-width:calc(100% - 24px)}
+.dock .lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dock .tab2{margin:0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);z-index:60;padding:10px 20px;border-radius:999px;font-weight:600;font-size:16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;background-color:oklch(99% .008 220 / .9);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .6),0 8px 24px -12px oklch(20% .05 245 / .4);color:var(--ink)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* generic interactive states the static boards do not show */
+.tab2 [role=tab],.tab2 [role=button]{cursor:pointer;user-select:none}
+button.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+.btn{cursor:pointer}
+tr.click{cursor:pointer}
+tr.click:hover td{background:oklch(100% 0 0 / .35)}
+button.reset{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button.card-btn{all:unset;display:block;box-sizing:border-box;cursor:pointer;width:100%}
+button.card-btn:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+
+/* modal in the live app is a fixed overlay (the board draws it inside a 1300px artboard) */
+.live-scrim{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:oklch(24% .04 245 / .35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.live-scrim .modal{position:relative;inset:auto;transform:none;margin:0;max-height:calc(100vh - 32px);overflow:auto}
+
+/* nav must fit on one row at 1440 in every health state */
+.app .nav{gap:16px!important;padding-right:14px!important}
+.app .tabs a{padding:8px 14px!important}
+.app .skyc{padding:0 12px}
+.app .user{flex:none}
+
+/* user menu must sit above page content (page panels use backdrop-filter and form their own stacking contexts) */
+.app .nav{position:relative;z-index:50}
+.app .pop{z-index:60}

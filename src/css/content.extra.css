@@ -1,0 +1,15 @@
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+button.b{border:0;font-family:inherit;cursor:pointer}
+button.b:hover{background:oklch(100% 0 0 / .75)}
+button.b.acc:hover{background:var(--accent-soft)}
+button.b:focus-visible,.tbl tr.click:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.fl{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+.fl + .tbl{margin-top:var(--s3)}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:oklch(100% 0 0 / .35)}
+.tbl tr.sel.click:hover td{background:var(--accent-soft)}
+button.lnk{all:unset;cursor:pointer;font-weight:600;color:var(--accent);font-size:var(--t-sm)}
+button.lnk:hover{text-decoration:underline}
+button.lnk:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.acts{display:flex;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
+.acts + .mut,.acts-note{margin-top:var(--s3)}
