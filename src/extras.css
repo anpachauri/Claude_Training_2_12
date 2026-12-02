@@ -51,3 +51,51 @@ button.card-btn:focus-visible,[role=button]:focus-visible,a:focus-visible{outlin
 /* user menu must sit above page content (page panels use backdrop-filter and form their own stacking contexts) */
 .app .nav{position:relative;z-index:50}
 .app .pop{z-index:60}
+
+/* ===== subtle motion =====
+   Everything below is switched off for prefers-reduced-motion at the end of this file. */
+
+/* 1. soft glass hover lift: 150ms ease-out, 2px, brighter edge, deeper shadow */
+.app .cc,.app .seg,.app .fr.crow,.app .btn,.app .tabs a{transition:transform .15s ease-out,box-shadow .15s ease-out,background-color .15s ease-out}
+.app .cc:hover,.app .fr.crow:hover,.app .seg:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .9),0 10px 22px -12px oklch(25% .06 245 / .45)}
+.app .btn:hover:not(:disabled):not([aria-disabled=true]){transform:translateY(-2px);box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .95),0 8px 16px -8px oklch(25% .06 245 / .45)}
+.app .btn:active{transform:translateY(1px)}
+.app .fr.crow,.app .seg{border-radius:12px}
+
+/* thumbnails ease in 3% on hover */
+.app .cc .im{overflow:hidden}
+.app .cc .im img,.app .dest img{transition:transform .4s ease-out}
+.app .cc:hover .im img,.app .dest:hover img{transform:scale(1.03)}
+.app .dest{overflow:hidden}
+
+/* 2. bars and sparklines draw in from the left (numbers count up in CountUp) */
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes dotIn{from{opacity:0}to{opacity:1}}
+.app .meter i,.app .seg .bar i{transform-origin:left center;animation:growX .6s cubic-bezier(.2,.7,.2,1) both}
+.app .seg .tr polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out .15s forwards}
+.app .seg .tr circle{opacity:0;animation:dotIn .2s ease-out .8s forwards}
+
+/* 3. page crossfade: old fades out 100ms, new fades in 140ms (opacity only, so fixed overlays stay put) */
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+.screen{animation:screenIn .14s ease-out}
+.screen.out{opacity:0;transition:opacity .1s ease-in}
+
+/* 4. status that feels alive */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 oklch(62% .12 150 / 0)}50%{box-shadow:0 0 0 5px oklch(62% .12 150 / .22)}}
+.app .skyc.ok::before{animation:pulse 3.2s ease-in-out infinite}
+@keyframes swapIn{from{opacity:0}to{opacity:1}}
+.swap{animation:swapIn .35s ease-out}
+@keyframes popIn{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+.b.pop-in{animation:popIn .28s cubic-bezier(.2,.8,.3,1.2)}
+.app .b{transition:background-color .25s,color .25s,box-shadow .25s}
+
+/* 5. photo drift: parallax is applied by App.jsx (photo already overscans by 40px, so edges never show) */
+.app .scene .photo{transition:transform .6s ease-out;will-change:transform}
+
+@media (prefers-reduced-motion:reduce){
+  .app *,.screen,.screen.out,.swap{animation:none!important;transition:none!important}
+  .app .cc:hover,.app .fr.crow:hover,.app .seg:hover,.app .btn:hover{transform:none!important}
+  .app .seg .tr polyline{stroke-dashoffset:0}
+  .app .seg .tr circle{opacity:1}
+}

@@ -5,6 +5,7 @@ import extra from '../css/overview.extra.css?raw';
 import { useApp } from '../store.jsx';
 import { HEALTH, CAMPS } from '../data.js';
 import { go } from '../route.js';
+import { CountUp } from '../ui.jsx';
 
 const Svg = ({ children, style }) => <svg className="i" viewBox="0 0 24 24" style={style}>{children}</svg>;
 const ICON = {
@@ -93,7 +94,7 @@ export default function Overview() {
     </div>
   ));
   const tally = H.cov.map((v, i) => (
-    <div className="ty" key={i}><span>{labels[i]}</span><b style={!ok && i === 1 ? { color: health === 'late' ? 'var(--bad)' : 'var(--warn)' } : undefined}>{v.toFixed(1)}%</b></div>
+    <div className="ty" key={i}><span>{labels[i]}</span><b style={!ok && i === 1 ? { color: health === 'late' ? 'var(--bad)' : 'var(--warn)' } : undefined}><CountUp value={v} decimals={1} />%</b></div>
   ));
   const meter = (
     <div className="meter">{H.cov.map((v, i) => <i key={i} style={{ width: v + '%', background: meterColors[i] }} />)}</div>

@@ -3,7 +3,7 @@ import css from '../css/segments.css?raw';
 import extra from '../css/segments.extra.css?raw';
 import { SEGS } from '../data.js';
 import { useApp } from '../store.jsx';
-import { Icon, fmt } from '../ui.jsx';
+import { Icon, fmt, CountUp } from '../ui.jsx';
 import { go } from '../route.js';
 
 const ALT = {
@@ -30,7 +30,8 @@ export default function Segments() {
   const tipId = hover || sel;
   const small = cur.n == null;
   const seeAssignments = () => { setFilters({ ...filters, seg: cur.name }); go('assignments'); };
-  const refresh = () => toast('Refreshed just now');
+  const [fresh, setFresh] = useState(false);
+  const refresh = () => { setFresh(true); toast('Refreshed just now'); };
 
   return (
     <>
@@ -41,7 +42,7 @@ export default function Segments() {
           <h1 className="d">Destination Explorer is the biggest group at 40%, and High Intent grew 12% this week.</h1>
           <p className="lede">12,480 travellers across four segments. Lapsed is too small to show.</p>
         </div>
-        <div className="refr"><span>Updated 12 seconds ago. Refreshes every 60 seconds.</span><span className="btn" role="button" tabIndex={0} onClick={refresh} onKeyDown={onKey(refresh)}>Refresh now</span></div>
+        <div className="refr"><span key={fresh ? 'n' : 'o'} className="swap">{fresh ? 'Updated just now.' : 'Updated 12 seconds ago.'} Refreshes every 60 seconds.</span><span className="btn" role="button" tabIndex={0} onClick={refresh} onKeyDown={onKey(refresh)}>Refresh now</span></div>
       </section>
 
       <div className="pg">
@@ -62,13 +63,13 @@ export default function Segments() {
                   : <div className="bar"><i style={{ width: s.pct + '%', background: s.color }}></i></div>}
                 {s.n == null
                   ? <div style={{ textAlign: 'right' }}><span className="b neu" style={{ fontSize: 'var(--t-md)' }}>under 20</span></div>
-                  : <div className="num" style={{ textAlign: 'right', fontWeight: 600, fontSize: 'var(--t-lg)' }}>{fmt(s.n)}</div>}
+                  : <div className="num" style={{ textAlign: 'right', fontWeight: 600, fontSize: 'var(--t-lg)' }}><CountUp value={s.n} format={(n) => fmt(Math.round(n))} /></div>}
                 {s.n == null
                   ? <div className="mut" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--t-sm)' }}><Icon n="lock" style={{ width: 15, height: 15 }} />Trend hidden</div>
                   : (
                     <div className="tr">
                       <svg width="80" height="30" viewBox="0 0 96 28">
-                        <polyline fill="none" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" points={s.trend.map((y, i) => `${i * 16},${y}`).join(' ')} />
+                        <polyline pathLength="1" fill="none" stroke={s.color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" points={s.trend.map((y, i) => `${i * 16},${y}`).join(' ')} />
                         <circle cx="96" cy={s.trend[6]} r="3" fill={s.color} />
                       </svg>
                       <span className={'num ' + DIR[s.dir]}>{s.delta}</span>

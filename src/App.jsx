@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ROUTES, ROLES, HEALTH } from './data.js';
 import { useApp } from './store.jsx';
-import { Icon } from './ui.jsx';
+import { Icon, motionOK } from './ui.jsx';
 import { useRoute } from './route.js';
 import Overview from './screens/Overview.jsx';
 import Segments from './screens/Segments.jsx';
@@ -58,19 +58,55 @@ function Toast() {
   return <div className={'toast' + (toastMsg ? ' on' : '')} role="status" aria-live="polite">{toastMsg}</div>;
 }
 
+/* old screen fades out (100ms), then the new one mounts and fades in (140ms); only one screen is ever mounted */
+function useCrossfade(route) {
+  const [shown, setShown] = useState(route);
+  const [out, setOut] = useState(false);
+  useEffect(() => {
+    if (route === shown) return undefined;
+    if (!motionOK()) { setShown(route); return undefined; }
+    setOut(true);
+    const t = setTimeout(() => { setShown(route); setOut(false); }, 100);
+    return () => clearTimeout(t);
+  }, [route, shown]);
+  return [shown, out];
+}
+
+/* the scene photo drifts a few px with the pointer and the scroll */
+function useParallax(ref) {
+  useEffect(() => {
+    if (!motionOK() || !window.matchMedia('(hover: hover)').matches) return undefined;
+    let mx = 0, raf = 0;
+    const apply = () => {
+      raf = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const sy = -Math.min(1, window.scrollY / max) * 5;
+      if (ref.current) ref.current.style.transform = `translate3d(${mx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    const move = (e) => { mx = (e.clientX / window.innerWidth - 0.5) * -6; queue(); };
+    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('scroll', queue, { passive: true });
+    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('scroll', queue); if (raf) cancelAnimationFrame(raf); };
+  }, [ref]);
+}
+
 export default function App() {
   const route = useRoute(Object.keys(SCREENS));
   const { reset } = useApp();
-  const Screen = SCREENS[route];
+  const [shown, out] = useCrossfade(route);
+  const Screen = SCREENS[shown];
+  const photo = useRef(null);
+  useParallax(photo);
   useEffect(() => { document.title = 'The Glass: ' + ROUTES.find((x) => x[0] === route)[1]; }, [route]);
   return (
     <div className="app" data-sky="clear">
       <div className="scene" aria-hidden="true">
-        <div className="photo" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/santorini.jpg)` }} />
+        <div className="photo" ref={photo} style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/santorini.jpg)` }} />
         <div className="fog" /><div className="fog two" /><div className="haze" /><div className="film" />
       </div>
       <Nav route={route} />
-      <Screen key={route} />
+      <div className={'screen' + (out ? ' out' : '')} key={shown}><Screen /></div>
       <Toast />
       <button className="btn sm" type="button" style={{ position: 'fixed', right: 16, bottom: 20, zIndex: 20 }} onClick={reset}>Reset demo</button>
     </div>

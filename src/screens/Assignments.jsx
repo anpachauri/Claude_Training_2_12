@@ -61,6 +61,8 @@ export default function Assignments() {
   const { filters, setFilters, variants, setSelVariant, toast } = useApp();
   const [open, setOpen] = useState(null);
   const [win24, setWin24] = useState(true);
+  const [fresh, setFresh] = useState(false);
+  const refresh = () => { setFresh(true); toast('Refreshed just now'); };
 
   /* testing hook: #/assignments?camp=&seg=High%20Intent&surface=Email&status=draft */
   useEffect(() => {
@@ -134,7 +136,7 @@ export default function Assignments() {
           <h1 className="d">94% of opportunities got a personalised variant. Two variants cannot be served.</h1>
           <p className="lede">One expired on 2 October and one was never approved. Neither was assigned in the last 24 hours.</p>
         </div>
-        <div className="refr"><span>Updated 12 seconds ago. Refreshes every 60 seconds.</span><span className="btn" role="button" tabIndex={0} onClick={() => toast('Refreshed just now')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toast('Refreshed just now'); } }}>Refresh now</span></div>
+        <div className="refr"><span key={fresh ? 'n' : 'o'} className="swap">{fresh ? 'Updated just now.' : 'Updated 12 seconds ago.'} Refreshes every 60 seconds.</span><span className="btn" role="button" tabIndex={0} onClick={refresh} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); refresh(); } }}>Refresh now</span></div>
       </section>
 
       <div className="pg">

@@ -197,7 +197,7 @@ export default function Pause() {
             <section className="card">
               <h2 className="d">The log entry you just created</h2>
               <div style={{ marginTop: 'var(--s4)' }}>
-                <div className="kv"><span>Action</span><span className="b warn">Paused</span></div>
+                <div className="kv"><span>Action</span><span className="b warn pop-in">Paused</span></div>
                 <div className="kv"><span>Campaign</span><span className="cellv"><img className="thumb" src={img(logged.img)} alt="" /><b>{logged.campaign}</b></span></div>
                 <div className="kv"><span>By</span><b>{logged.who}</b></div>
                 <div className="kv"><span>When</span><b className="num">{logged.full}</b></div>
@@ -243,7 +243,7 @@ export default function Pause() {
                 tabIndex={camp && camp.id === c.id ? 0 : -1} onClick={() => setSel(c.id)} onKeyDown={(e) => onOptKey(e, c)}>
                 <span className="rd" /><img className="thumb" src={img(c.img)} alt="" />
                 <div style={{ flex: 1 }}><b>{c.name}</b><div className="mut" style={{ fontSize: 'var(--t-sm)' }}>{c.market}</div></div>
-                <span className="b ok">Active</span>
+                <span className="b ok pop-in">Active</span>
               </div>
             ))}
             {pausedCamps.map((c) => (

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const PATHS = {
   check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
@@ -64,4 +64,25 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 export function nowStr() {
   const d = new Date();
   return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+}
+
+/* motion helpers: no matchMedia (tests) or reduced-motion means no animation at all */
+export const motionOK = () => typeof window !== 'undefined' && !!window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function CountUp({ value, decimals = 0, ms = 600, format }) {
+  const [v, setV] = useState(() => (motionOK() ? 0 : value));
+  useEffect(() => {
+    if (!motionOK()) { setV(value); return undefined; }
+    let raf, t0;
+    const step = () => {
+      const now = performance.now();
+      if (t0 == null) t0 = now;
+      const p = Math.min(1, (now - t0) / ms);
+      setV(value * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value, ms]);
+  return <>{format ? format(v) : v.toFixed(decimals)}</>;
 }

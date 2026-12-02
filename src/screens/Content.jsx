@@ -96,7 +96,7 @@ export default function Content() {
                       onClick={() => pick(v.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(v.id); } }}>
                       <td><img className={'thumb' + (v.status === 'expired' ? ' off' : '')} src={src(v.img)} alt={ALT[v.img]} /></td>
                       <td><b>{v.name}</b></td><td>{campName(v.camp)}</td><td>{v.surface}</td><td>{v.seg}</td>
-                      <td><span className={'b ' + st[0]}>{st[2]}{st[1]}</span></td>
+                      <td><span key={v.status} className={'b pop-in ' + st[0]}>{st[2]}{st[1]}</span></td>
                     </tr>
                   );
                 })}
