@@ -82,8 +82,8 @@ button.card-btn:focus-visible,[role=button]:focus-visible,a:focus-visible{outlin
 .screen.out{opacity:0;transition:opacity .1s ease-in}
 
 /* 4. status that feels alive */
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 oklch(62% .12 150 / 0)}50%{box-shadow:0 0 0 5px oklch(62% .12 150 / .22)}}
-.app .skyc.ok::before{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 oklch(62% .14 150 / .55);transform:scale(1)}60%{box-shadow:0 0 0 7px oklch(62% .14 150 / 0);transform:scale(1.15)}}
+.app .skyc.ok::before{animation:pulse 2.4s ease-out infinite}
 @keyframes swapIn{from{opacity:0}to{opacity:1}}
 .swap{animation:swapIn .35s ease-out}
 @keyframes popIn{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
